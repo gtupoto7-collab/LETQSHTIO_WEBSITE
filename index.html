@@ -160,6 +160,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div id="dynamicServicesCards" class="col-span-full grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+                <div id="dynamicActivityCards" class="col-span-full grid grid-cols-1 md:grid-cols-3 gap-6 mt-8"></div>
             </div>
         </div>
     </section>
@@ -437,6 +438,9 @@
                     <button onclick="exportSiteData()" class="px-4 py-2.5 rounded-xl bg-neonCyan/20 text-neonCyan font-bold text-sm hover:bg-neonCyan/30">
                         <i class="fa-solid fa-download mr-2"></i> Експорт JSON
                     </button>
+                    <button onclick="copySiteData()" class="px-4 py-2.5 rounded-xl bg-neonPink/20 text-neonPink font-bold text-sm hover:bg-neonPink/30">
+                        <i class="fa-solid fa-copy mr-2"></i> Копирай JSON
+                    </button>
                     <label class="px-4 py-2.5 rounded-xl bg-neonLime/20 text-neonLime font-bold text-sm hover:bg-neonLime/30 cursor-pointer">
                         <i class="fa-solid fa-upload mr-2"></i> Импорт JSON
                         <input type="file" accept="application/json" class="hidden" onchange="importSiteData(event)">
@@ -568,16 +572,16 @@
                 }
             }
 
-            const machinesGrid = document.getElementById('machinesPuttyGrid');
-            if (machinesGrid) {
+            const activityCards = document.getElementById('dynamicActivityCards');
+            if (activityCards) {
                 if (appData.gear.length === 0) {
-                    machinesGrid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-6">Няма добавени машинки или шпакловки.</p>';
+                    activityCards.innerHTML = '';
                 } else {
-                    machinesGrid.innerHTML = appData.gear.map(g => `
-                        <div class="glass-panel p-6 rounded-3xl border border-white/10 hover:border-neonLime/50 transition-all">
-                            <div class="text-xs font-mono uppercase text-neonLime mb-2">${g.category}</div>
+                    activityCards.innerHTML = appData.gear.map(g => `
+                        <div class="glass-panel p-6 rounded-3xl border border-white/10 hover:border-neonCyan/50 transition-all">
+                            <div class="text-xs font-mono uppercase text-neonCyan mb-2">${g.category || 'Дейност'}</div>
                             <h3 class="text-lg font-bold text-white mb-2">${g.name}</h3>
-                            <div class="text-sm text-gray-300 font-mono">${g.meta || ''}</div>
+                            <div class="text-sm text-gray-300">${g.meta || ''}</div>
                         </div>
                     `).join('');
                 }
@@ -802,6 +806,19 @@
         function deletePhoto(idx) {
             appData.photos.splice(idx, 1);
             saveAppData();
+        }
+
+        function copySiteData() {
+            const raw = JSON.stringify(appData, null, 2);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(raw).then(() => {
+                    showMsg('Копирано!', 'JSON данните са в клипборда.', 'text-neonLime');
+                }).catch(() => {
+                    prompt('Копирай JSON данните:', raw);
+                });
+            } else {
+                prompt('Копирай JSON данните:', raw);
+            }
         }
 
         function exportSiteData() {
