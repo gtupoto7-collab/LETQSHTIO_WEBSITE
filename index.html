@@ -159,42 +159,22 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-neonCyan/50 transition-all group hover:shadow-neon-cyan">
-                    <div class="w-16 h-16 rounded-2xl bg-neonCyan/10 text-neonCyan flex items-center justify-center text-2xl font-black mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-layer-group"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 uppercase">Машинна Шпакловка</h3>
-                    <p class="text-gray-400 mb-6 font-light">Безупречно гладки стени и тавани с лазерна прецизност, готова основа за всякакви мазилки и фини бои.</p>
-                    <ul class="space-y-2 text-sm text-gray-300">
-                        <li><i class="fa-solid fa-check text-neonCyan mr-2"></i> Перфектна хоризонталност и вертикалност</li>
-                        <li><i class="fa-solid fa-check text-neonCyan mr-2"></i> Висока якост и устойчивост на пукнатини</li>
-                    </ul>
-                </div>
-
-                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-neonPink/50 transition-all group hover:shadow-neon-pink">
-                    <div class="w-16 h-16 rounded-2xl bg-neonPink/10 text-neonPink flex items-center justify-center text-2xl font-black mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-paint-roller"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 uppercase">Премиум Боядисване</h3>
-                    <p class="text-gray-400 mb-6 font-light">Безвредни еко бои, устойчиви на миене и триене, нанесени с професионално безвъздушно оборудване (Airless).</p>
-                    <ul class="space-y-2 text-sm text-gray-300">
-                        <li><i class="fa-solid fa-check text-neonPink mr-2"></i> Равномерно покритие без следи от ролка</li>
-                        <li><i class="fa-solid fa-check text-neonPink mr-2"></i> Неограничени цветови палитри (RAL / NCS)</li>
-                    </ul>
-                </div>
-
-                <div class="glass-panel p-8 rounded-3xl border border-white/10 hover:border-neonLime/50 transition-all group hover:shadow-neon-lime">
-                    <div class="w-16 h-16 rounded-2xl bg-neonLime/10 text-neonLime flex items-center justify-center text-2xl font-black mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-wand-magic"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4 uppercase">Декоративни Мазилки</h3>
-                    <p class="text-gray-400 mb-6 font-light">Венецианска мазилка, травертино, бетон ефект, перлени отблясъци и 3D арт дизайни за изискани пространства.</p>
-                    <ul class="space-y-2 text-sm text-gray-300">
-                        <li><i class="fa-solid fa-check text-neonLime mr-2"></i> Уникални текстури с ръчна изработка</li>
-                        <li><i class="fa-solid fa-check text-neonLime mr-2"></i> Луксозен и ексклузивен външен вид</li>
-                    </ul>
-                </div>
+                <div id="dynamicServicesCards" class="col-span-full grid grid-cols-1 md:grid-cols-3 gap-8"></div>
             </div>
+        </div>
+    </section>
+
+    
+    <!-- Machines & Putty Section -->
+    <section id="machines-putty" class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-5xl font-black uppercase mb-4 tracking-wider">
+                    Машинки & <span class="text-neonLime glow-text-lime">Шпакловки</span>
+                </h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Оборудване и материали, управлявани директно от административния панел.</p>
+            </div>
+            <div id="machinesPuttyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
 
@@ -391,17 +371,19 @@
             </div>
 
             <!-- Dashboard Tabs Navigation -->
-            <div class="flex space-x-2 mb-6 border-b border-white/10 pb-4">
+            <div class="flex flex-wrap gap-2 mb-6 border-b border-white/10 pb-4">
                 <button onclick="switchAdminTab('servicesTab')" id="btnServicesTab" class="px-5 py-2.5 rounded-xl bg-neonCyan text-black font-extrabold text-sm transition-all shadow-neon-cyan">Услуги & Цени</button>
+                <button onclick="switchAdminTab('machinesTab')" id="btnMachinesTab" class="px-5 py-2.5 rounded-xl bg-white/5 text-gray-300 font-extrabold text-sm hover:bg-white/10 transition-all">Машинки & Шпакловки</button>
                 <button onclick="switchAdminTab('requestsTab')" id="btnRequestsTab" class="px-5 py-2.5 rounded-xl bg-white/5 text-gray-300 font-extrabold text-sm hover:bg-white/10 transition-all">Заявки (<span id="reqCount">0</span>)</button>
                 <button onclick="switchAdminTab('photosTab')" id="btnPhotosTab" class="px-5 py-2.5 rounded-xl bg-white/5 text-gray-300 font-extrabold text-sm hover:bg-white/10 transition-all">Снимки & Галерия</button>
+                <button onclick="switchAdminTab('dataTab')" id="btnDataTab" class="px-5 py-2.5 rounded-xl bg-white/5 text-gray-300 font-extrabold text-sm hover:bg-white/10 transition-all">Данни / Бекъп</button>
             </div>
 
             <!-- Tab 1: Services & Prices Management -->
             <div id="servicesTab" class="space-y-6">
-                <h4 class="text-lg font-bold uppercase text-neonCyan">Ръчно добавяне / Редакция на Услуги и Цени</h4>
+                <h4 class="text-lg font-bold uppercase text-neonCyan">Добавяне / Редакция на Услуги и Цени</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <input type="text" id="newServiceName" placeholder="Име на услуга (напр. 3D Венецианска мазилка)" class="bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm focus:border-neonCyan focus:outline-none text-white">
+                    <input type="text" id="newServiceName" placeholder="Име на услуга" class="bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm focus:border-neonCyan focus:outline-none text-white">
                     <input type="number" id="newServicePrice" placeholder="Цена за кв.м (€)" class="bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm focus:border-neonCyan focus:outline-none text-white">
                     <button onclick="addNewService()" class="py-3 rounded-xl bg-gradient-to-r from-neonCyan to-neonPink text-black font-extrabold shadow-neon-cyan hover:scale-[1.02] transition-all">
                         <i class="fa-solid fa-plus mr-2"></i> Добави Услуга
@@ -409,25 +391,42 @@
                 </div>
 
                 <div class="mt-6">
-                    <h5 class="text-sm font-bold uppercase text-gray-400 mb-3">Активни Услуги в Калкулатора</h5>
-                    <div id="servicesListContainer" class="space-y-3">
-                        <!-- Dynamic list populated via JS -->
-                    </div>
+                    <h5 class="text-sm font-bold uppercase text-gray-400 mb-3">Активни Услуги</h5>
+                    <div id="servicesListContainer" class="space-y-3"></div>
                 </div>
             </div>
 
-            <!-- Tab 2: Requests Management -->
+            <!-- Tab 2: Machines & Putty Management -->
+            <div id="machinesTab" class="space-y-6 hidden">
+                <h4 class="text-lg font-bold uppercase text-neonLime">Добавяне / Редакция на Машинки и Шпакловки</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                    <select id="newItemCategory" class="bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm focus:border-neonLime focus:outline-none text-white">
+                        <option value="Машинка">Машинка</option>
+                        <option value="Шпакловка">Шпакловка</option>
+                    </select>
+                    <input type="text" id="newItemName" placeholder="Наименование / Модел" class="bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm focus:border-neonLime focus:outline-none text-white">
+                    <input type="text" id="newItemMeta" placeholder="Цена или бележка (напр. 120 € или 25 кг)" class="bg-black/50 border border-white/15 rounded-xl px-4 py-3 text-sm focus:border-neonLime focus:outline-none text-white">
+                    <button onclick="addNewGearItem()" class="py-3 rounded-xl bg-neonLime text-black font-extrabold shadow-neon-lime hover:scale-[1.02] transition-all">
+                        <i class="fa-solid fa-plus mr-2"></i> Добави
+                    </button>
+                </div>
+
+                <div class="mt-6">
+                    <h5 class="text-sm font-bold uppercase text-gray-400 mb-3">Списък с Машинки и Шпакловки</h5>
+                    <div id="machinesListContainer" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Requests Management -->
             <div id="requestsTab" class="space-y-6 hidden">
                 <div class="flex items-center justify-between">
                     <h4 class="text-lg font-bold uppercase text-neonPink">Клиентски Заявки за Оглед</h4>
                     <button onclick="clearAllRequests()" class="text-xs text-red-400 hover:text-red-300 font-bold px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/20">Изчисти всички</button>
                 </div>
-                <div id="requestsListContainer" class="space-y-3 max-h-96 overflow-y-auto pr-2">
-                    <!-- Dynamic list -->
-                </div>
+                <div id="requestsListContainer" class="space-y-3 max-h-96 overflow-y-auto pr-2"></div>
             </div>
 
-            <!-- Tab 3: Photo Upload Section -->
+            <!-- Tab 4: Photo Upload Section -->
             <div id="photosTab" class="space-y-6 hidden">
                 <h4 class="text-lg font-bold uppercase text-neonLime">Директно Качване на Снимки</h4>
                 <div class="glass-panel p-8 rounded-3xl border border-dashed border-neonLime/50 text-center relative hover:bg-white/[0.02] transition-all group cursor-pointer shadow-neon-lime">
@@ -435,15 +434,30 @@
                     <div class="w-16 h-16 rounded-2xl bg-neonLime/10 text-neonLime flex items-center justify-center mx-auto text-2xl mb-4 group-hover:scale-110 transition-transform">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                     </div>
-                    <h5 class="text-lg font-bold text-white mb-1">⚡ Кликнете тук или пуснете снимка</h5>
-                    <p class="text-xs text-gray-400">Супер моден бутон за мгновенно добавяне в галерията на сайта</p>
+                    <h5 class="text-lg font-bold text-white mb-1">Кликнете тук или пуснете снимка</h5>
+                    <p class="text-xs text-gray-400">Добавяне директно в галерията на сайта</p>
                 </div>
 
                 <div>
                     <h5 class="text-sm font-bold uppercase text-gray-400 mb-3">Качени Снимки в Галерията</h5>
-                    <div id="uploadedPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                        <!-- Dynamic photo items -->
-                    </div>
+                    <div id="uploadedPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Backup / Export / Import / Reset -->
+            <div id="dataTab" class="space-y-6 hidden">
+                <h4 class="text-lg font-bold uppercase text-neonCyan">Експорт, Импорт и Нулиране на Данните</h4>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="exportSiteData()" class="px-4 py-2.5 rounded-xl bg-neonCyan/20 text-neonCyan font-bold text-sm hover:bg-neonCyan/30">
+                        <i class="fa-solid fa-download mr-2"></i> Експорт JSON
+                    </button>
+                    <label class="px-4 py-2.5 rounded-xl bg-neonLime/20 text-neonLime font-bold text-sm hover:bg-neonLime/30 cursor-pointer">
+                        <i class="fa-solid fa-upload mr-2"></i> Импорт JSON
+                        <input type="file" accept="application/json" class="hidden" onchange="importSiteData(event)">
+                    </label>
+                    <button onclick="resetCleanData()" class="px-4 py-2.5 rounded-xl bg-red-500/20 text-red-400 font-bold text-sm hover:bg-red-500/30">
+                        <i class="fa-solid fa-rotate-left mr-2"></i> Изчисти до празен шаблон
+                    </button>
                 </div>
             </div>
         </div>
@@ -451,30 +465,435 @@
 
     <script>
         let appData = {
-            services: [
-                { id: 1, name: 'Машинна Шпакловка', price: 15, active: true },
-                { id: 2, name: 'Премиум Боядисване', price: 8, active: true },
-                { id: 3, name: 'Декоративна мазилка', price: 35, active: true }
-            ],
-            requests: [
-                { id: 1, name: 'Иван Иванов', phone: '+359 883 200 460', city: 'София', date: '14.04.2026, 12:30' }
-            ],
-            photos: [
-                { id: 1, url: 'https://placehold.co/600x600/12151f/00f2fe?text=Венецианска+Мазилка', title: 'Модерен Травертино стил' },
-                { id: 2, url: 'https://placehold.co/600x600/12151f/ff007f?text=Машинна+Шпакловка', title: 'Лазерно нивелирани стени' },
-                { id: 3, url: 'https://placehold.co/600x600/12151f/39ff14?text=Премиум+Боядисване', title: 'Дизайнерски цветови решения' }
-            ]
+            services: [],
+            gear: [],
+            requests: [],
+            photos: []
         };
 
-        if(localStorage.getItem('letqshtio_vip_recon_data')) {
+        if (localStorage.getItem('letqshtio_vip_recon_data')) {
             try {
-                appData = JSON.parse(localStorage.getItem('letqshtio_vip_recon_data'));
-            } catch(e) {}
+                const parsed = JSON.parse(localStorage.getItem('letqshtio_vip_recon_data'));
+                appData = {
+                    services: Array.isArray(parsed.services) ? parsed.services : [],
+                    gear: Array.isArray(parsed.gear) ? parsed.gear : [],
+                    requests: Array.isArray(parsed.requests) ? parsed.requests : [],
+                    photos: Array.isArray(parsed.photos) ? parsed.photos : []
+                };
+            } catch (e) {}
         }
 
         function saveAppData() {
             localStorage.setItem('letqshtio_vip_recon_data', JSON.stringify(appData));
             renderDynamicContent();
+        }
+
+        function toggleServiceActive(id) {
+            const item = appData.services.find(s => s.id === id);
+            if (item) {
+                item.active = !item.active;
+                saveAppData();
+            }
+        }
+
+        function calculatePrice() {
+            const areaEl = document.getElementById('areaInput');
+            const areaValEl = document.getElementById('areaVal');
+            const totalPriceEl = document.getElementById('totalPrice');
+            if (!areaEl || !areaValEl || !totalPriceEl) return;
+
+            const area = parseInt(areaEl.value, 10) || 0;
+            areaValEl.textContent = area;
+
+            let pricePerSqM = 0;
+            appData.services.forEach(s => {
+                const chk = document.getElementById('srv_chk_' + s.id);
+                if (chk && chk.checked) {
+                    pricePerSqM += Number(s.price) || 0;
+                }
+            });
+
+            const total = area * pricePerSqM;
+            totalPriceEl.textContent = total.toLocaleString() + ' €';
+        }
+
+        function renderDynamicContent() {
+            const cardsContainer = document.getElementById('dynamicServicesCards');
+            if (cardsContainer) {
+                if (appData.services.length === 0) {
+                    cardsContainer.innerHTML = '<p class="col-span-full text-center text-gray-400 py-8">Няма добавени услуги. Добавете ги от административния панел.</p>';
+                } else {
+                    cardsContainer.innerHTML = appData.services.map((s, idx) => {
+                        const palette = [
+                            { border: 'hover:border-neonCyan/50', shadow: 'hover:shadow-neon-cyan', badge: 'bg-neonCyan/10 text-neonCyan', icon: 'fa-layer-group', priceCol: 'text-neonCyan' },
+                            { border: 'hover:border-neonPink/50', shadow: 'hover:shadow-neon-pink', badge: 'bg-neonPink/10 text-neonPink', icon: 'fa-wand-magic-sparkles', priceCol: 'text-neonPink' },
+                            { border: 'hover:border-neonLime/50', shadow: 'hover:shadow-neon-lime', badge: 'bg-neonLime/10 text-neonLime', icon: 'fa-screwdriver-wrench', priceCol: 'text-neonLime' }
+                        ];
+                        const p = palette[idx % palette.length];
+                        return `
+                            <div class="glass-panel p-8 rounded-3xl border border-white/10 ${p.border} ${p.shadow} transition-all group">
+                                <div class="w-14 h-14 rounded-2xl ${p.badge} flex items-center justify-center text-xl font-black mb-5 group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid ${p.icon}"></i>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 uppercase text-white">${s.name}</h3>
+                                <div class="text-2xl font-black font-mono ${p.priceCol}">${Number(s.price) || 0} € <span class="text-xs font-normal text-gray-400">/ кв.м</span></div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const calcCheckboxesContainer = document.querySelector('#calculator .grid');
+            if (calcCheckboxesContainer) {
+                if (appData.services.length === 0) {
+                    calcCheckboxesContainer.innerHTML = '<p class="col-span-full text-xs text-gray-400">Няма услуги за калкулация.</p>';
+                } else {
+                    calcCheckboxesContainer.innerHTML = appData.services.map(s => {
+                        const colors = ['neonCyan', 'neonPink', 'neonLime'];
+                        const col = colors[s.id % colors.length];
+                        return `
+                            <label class="glass-panel p-4 rounded-2xl border border-white/10 flex items-center space-x-3 cursor-pointer hover:border-${col} transition-all">
+                                <input type="checkbox" id="srv_chk_${s.id}" ${s.active !== false ? 'checked' : ''} onchange="toggleServiceActive(${s.id})" class="w-5 h-5 accent-${col} rounded">
+                                <span class="text-sm font-bold">${s.name} (${s.price} €/кв.м)</span>
+                            </label>
+                        `;
+                    }).join('');
+                }
+            }
+            calculatePrice();
+
+            const srvListContainer = document.getElementById('servicesListContainer');
+            if (srvListContainer) {
+                if (appData.services.length === 0) {
+                    srvListContainer.innerHTML = '<p class="text-gray-400 text-sm py-4">Няма добавени услуги.</p>';
+                } else {
+                    srvListContainer.innerHTML = appData.services.map(s => `
+                        <div class="glass-panel p-4 rounded-xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="font-bold text-white">${s.name}</span>
+                                <span class="ml-3 text-neonCyan font-mono font-bold">${s.price} €/кв.м</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="editService(${s.id})" class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold hover:bg-white/20">Редакция</button>
+                                <button onclick="deleteService(${s.id})" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold hover:bg-red-500/30"><i class="fa-solid fa-trash"></i> Изтрий</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const machinesGrid = document.getElementById('machinesPuttyGrid');
+            if (machinesGrid) {
+                if (appData.gear.length === 0) {
+                    machinesGrid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-6">Няма добавени машинки или шпакловки.</p>';
+                } else {
+                    machinesGrid.innerHTML = appData.gear.map(g => `
+                        <div class="glass-panel p-6 rounded-3xl border border-white/10 hover:border-neonLime/50 transition-all">
+                            <div class="text-xs font-mono uppercase text-neonLime mb-2">${g.category}</div>
+                            <h3 class="text-lg font-bold text-white mb-2">${g.name}</h3>
+                            <div class="text-sm text-gray-300 font-mono">${g.meta || ''}</div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const machinesList = document.getElementById('machinesListContainer');
+            if (machinesList) {
+                if (appData.gear.length === 0) {
+                    machinesList.innerHTML = '<p class="text-gray-400 text-sm py-4">Няма добавени позиции.</p>';
+                } else {
+                    machinesList.innerHTML = appData.gear.map(g => `
+                        <div class="glass-panel p-4 rounded-xl border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <span class="text-xs font-mono uppercase px-2 py-0.5 rounded bg-neonLime/15 text-neonLime mr-2">${g.category}</span>
+                                <span class="font-bold text-white">${g.name}</span>
+                                <span class="ml-2 text-xs text-gray-400 font-mono">${g.meta || ''}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="editGearItem(${g.id})" class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold hover:bg-white/20">Редакция</button>
+                                <button onclick="deleteGearItem(${g.id})" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold hover:bg-red-500/30"><i class="fa-solid fa-trash"></i> Изтрий</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const reqContainer = document.getElementById('requestsListContainer');
+            const reqCountEl = document.getElementById('reqCount');
+            if (reqCountEl) reqCountEl.textContent = appData.requests.length;
+            if (reqContainer) {
+                if (appData.requests.length === 0) {
+                    reqContainer.innerHTML = '<p class="text-gray-400 text-sm text-center py-6">Няма нови заявки.</p>';
+                } else {
+                    reqContainer.innerHTML = appData.requests.map((r, idx) => `
+                        <div class="glass-panel p-4 rounded-xl border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="font-bold text-white text-base">${r.name}</div>
+                                <div class="text-xs text-neonPink font-mono mt-1"><i class="fa-solid fa-phone mr-1"></i> ${r.phone} <i class="fa-solid fa-location-dot ml-2 mr-1"></i> ${r.city}</div>
+                                <div class="text-[10px] text-gray-500 mt-1">${r.date}</div>
+                            </div>
+                            <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+                                <a href="tel:${r.phone}" class="px-4 py-2 rounded-lg bg-neonCyan/20 text-neonCyan font-bold text-xs hover:bg-neonCyan/30">Звънни</a>
+                                <button onclick="deleteRequest(${idx})" class="px-3 py-2 rounded-lg bg-red-500/20 text-red-400 font-bold text-xs hover:bg-red-500/30"><i class="fa-solid fa-trash"></i> Изтрий</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const galleryGrid = document.querySelector('#gallery .grid');
+            if (galleryGrid) {
+                if (appData.photos.length === 0) {
+                    galleryGrid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-6">Няма качени снимки в галерията.</p>';
+                } else {
+                    galleryGrid.innerHTML = appData.photos.map(p => `
+                        <div class="relative group overflow-hidden rounded-3xl border border-white/15 h-80">
+                            <img src="${p.url}" alt="${p.title || 'Снимка'}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 to-transparent text-sm font-bold text-white">${p.title || ''}</div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const adminPhotosGrid = document.getElementById('uploadedPhotosGrid');
+            if (adminPhotosGrid) {
+                if (appData.photos.length === 0) {
+                    adminPhotosGrid.innerHTML = '<p class="col-span-full text-xs text-gray-400">Няма качени снимки.</p>';
+                } else {
+                    adminPhotosGrid.innerHTML = appData.photos.map((p, idx) => `
+                        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black/40">
+                            <img src="${p.url}" alt="${p.title || 'Снимка'}" class="w-full h-36 object-cover">
+                            <div class="p-2 flex items-center justify-between gap-2">
+                                <span class="text-xs text-white truncate">${p.title || 'Снимка'}</span>
+                                <button onclick="deletePhoto(${idx})" class="px-2.5 py-1 rounded bg-red-500/20 text-red-400 text-xs font-bold hover:bg-red-500/30">Изтрий</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('adminUser').value.trim();
+            const p = document.getElementById('adminPass').value.trim();
+            if (u === 'LETQSHTIO' && p === 'LETQSHTIO') {
+                closeAdminLogin();
+                document.getElementById('adminLoginModal').querySelector('form').reset();
+                document.getElementById('adminDashboardModal').classList.remove('hidden');
+                renderDynamicContent();
+            } else {
+                showMsg('Грешни данни!', 'Потребителското име или парола са грешни.', 'text-red-400');
+            }
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.add('hidden');
+        }
+
+        function switchAdminTab(tabId) {
+            ['servicesTab', 'machinesTab', 'requestsTab', 'photosTab', 'dataTab'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            const btnMap = {
+                servicesTab: ['btnServicesTab', 'bg-neonCyan text-black shadow-neon-cyan'],
+                machinesTab: ['btnMachinesTab', 'bg-neonLime text-black shadow-neon-lime'],
+                requestsTab: ['btnRequestsTab', 'bg-neonPink text-black shadow-neon-pink'],
+                photosTab: ['btnPhotosTab', 'bg-neonLime text-black shadow-neon-lime'],
+                dataTab: ['btnDataTab', 'bg-neonCyan text-black shadow-neon-cyan']
+            };
+
+            Object.keys(btnMap).forEach(k => {
+                const btn = document.getElementById(btnMap[k][0]);
+                if (btn) btn.className = 'px-5 py-2.5 rounded-xl bg-white/5 text-gray-300 font-extrabold text-sm hover:bg-white/10 transition-all';
+            });
+
+            const activeTab = document.getElementById(tabId);
+            if (activeTab) activeTab.classList.remove('hidden');
+            const activeBtn = document.getElementById(btnMap[tabId][0]);
+            if (activeBtn) activeBtn.className = `px-5 py-2.5 rounded-xl ${btnMap[tabId][1]} font-extrabold text-sm transition-all`;
+        }
+
+        function addNewService() {
+            const name = document.getElementById('newServiceName').value.trim();
+            const price = parseFloat(document.getElementById('newServicePrice').value);
+            if (!name || isNaN(price)) return;
+
+            appData.services.push({
+                id: Date.now(),
+                name: name,
+                price: price,
+                active: true
+            });
+            document.getElementById('newServiceName').value = '';
+            document.getElementById('newServicePrice').value = '';
+            saveAppData();
+            showMsg('Успешно!', 'Услугата е добавена.', 'text-neonLime');
+        }
+
+        function editService(id) {
+            const item = appData.services.find(s => s.id === id);
+            if (!item) return;
+            const nextName = prompt('Ново име на услугата:', item.name);
+            if (nextName === null) return;
+            const nextPrice = prompt('Нова цена за кв.м (€):', String(item.price));
+            if (nextPrice === null) return;
+            const parsedPrice = parseFloat(nextPrice);
+            item.name = nextName.trim() || item.name;
+            if (!isNaN(parsedPrice)) item.price = parsedPrice;
+            saveAppData();
+        }
+
+        function deleteService(id) {
+            appData.services = appData.services.filter(s => s.id !== id);
+            saveAppData();
+        }
+
+        function addNewGearItem() {
+            const category = document.getElementById('newItemCategory').value;
+            const name = document.getElementById('newItemName').value.trim();
+            const meta = document.getElementById('newItemMeta').value.trim();
+            if (!name) return;
+
+            appData.gear.push({
+                id: Date.now(),
+                category: category,
+                name: name,
+                meta: meta
+            });
+            document.getElementById('newItemName').value = '';
+            document.getElementById('newItemMeta').value = '';
+            saveAppData();
+            showMsg('Успешно!', 'Позицията е добавена.', 'text-neonLime');
+        }
+
+        function editGearItem(id) {
+            const item = appData.gear.find(g => g.id === id);
+            if (!item) return;
+            const nextName = prompt('Ново наименование:', item.name);
+            if (nextName === null) return;
+            const nextMeta = prompt('Нова цена или бележка:', item.meta || '');
+            if (nextMeta === null) return;
+            item.name = nextName.trim() || item.name;
+            item.meta = nextMeta.trim();
+            saveAppData();
+        }
+
+        function deleteGearItem(id) {
+            appData.gear = appData.gear.filter(g => g.id !== id);
+            saveAppData();
+        }
+
+        function deleteRequest(idx) {
+            appData.requests.splice(idx, 1);
+            saveAppData();
+        }
+
+        function clearAllRequests() {
+            appData.requests = [];
+            saveAppData();
+        }
+
+        function handlePhotoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const titleInput = prompt('Заглавие на снимката:', file.name.replace(/\.[^/.]+$/, ''));
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                appData.photos.push({
+                    id: Date.now(),
+                    url: event.target.result,
+                    title: (titleInput || '').trim() || 'Снимка'
+                });
+                saveAppData();
+                showMsg('Успешно!', 'Снимката е добавена в галерията.', 'text-neonLime');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function deletePhoto(idx) {
+            appData.photos.splice(idx, 1);
+            saveAppData();
+        }
+
+        function exportSiteData() {
+            const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'letqshtio-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importSiteData(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const imported = JSON.parse(event.target.result);
+                    appData = {
+                        services: Array.isArray(imported.services) ? imported.services : [],
+                        gear: Array.isArray(imported.gear) ? imported.gear : [],
+                        requests: Array.isArray(imported.requests) ? imported.requests : [],
+                        photos: Array.isArray(imported.photos) ? imported.photos : []
+                    };
+                    saveAppData();
+                    showMsg('Импортирано!', 'Данните са заредени.', 'text-neonLime');
+                } catch (err) {
+                    showMsg('Грешка!', 'Невалиден JSON файл.', 'text-red-400');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetCleanData() {
+            localStorage.removeItem('letqshtio_vip_recon_data');
+            appData = { services: [], gear: [], requests: [], photos: [] };
+            renderDynamicContent();
+            showMsg('Нулирано!', 'Всички елементи са изчистени.', 'text-neonCyan');
+        }
+
+        function showMsg(title = 'Успешно изпратено!', desc = 'Очаквайте обаждане от нашия екип.', colorClass = 'text-neonLime') {
+            const box = document.getElementById('msgBox');
+            document.getElementById('msgTitle').textContent = title;
+            document.getElementById('msgDesc').textContent = desc;
+            box.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-32', 'opacity-0');
+            }, 4000);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            showMsg();
+            e.target.reset();
+        }
+
+        function handleModalSubmit(e) {
+            e.preventDefault();
+            const inputs = e.target.querySelectorAll('input');
+            const name = inputs[0].value;
+            const phone = inputs[1].value;
+            const city = inputs[2].value;
+
+            appData.requests.unshift({
+                id: Date.now(),
+                name: name,
+                phone: phone,
+                city: city,
+                date: new Date().toLocaleString('bg-BG')
+            });
+            saveAppData();
+            closeModal();
+            e.target.reset();
+            showMsg('Заявката е приета!', 'Благодарим Ви! Ще се свържем с Вас скоро.');
+        }
+
+        renderDynamicContent();
         }
 
         function calculatePrice() {
